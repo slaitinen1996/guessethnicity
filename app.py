@@ -8,8 +8,14 @@ app = Flask(__name__, static_folder='static')
 CORS(app)
 
 
-LOCAL_IMAGES_DIR = '.static/images'
-DATA_FILE = 'data.json'
+#LOCAL_IMAGES_DIR = '.static/images'
+#DATA_FILE = 'data.json'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+LOCAL_IMAGES_DIR = os.path.join(BASE_DIR, 'static', 'images')
+DATA_FILE = os.path.join(BASE_DIR, 'data.json')
+
+def get_image_url(path):
+    return f"/images/{path}"
 
 def load_data():
     if os.path.exists(DATA_FILE):
