@@ -7,7 +7,7 @@ from flask_cors import CORS
 app = Flask(__name__, static_folder='static')
 CORS(app)
 
-
+# https://commons.wikimedia.org/wiki/Category:Quality_images_of_people_by_country
 #LOCAL_IMAGES_DIR = '.static/images'
 #DATA_FILE = 'data.json'
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))

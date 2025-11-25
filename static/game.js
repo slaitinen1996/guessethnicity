@@ -46,6 +46,7 @@ function displayQuestion() {
     elements.gameArea.classList.remove('hidden');
     
     elements.celebrityImage.src = currentQuestion.image_url;
+    elements.celebrityImage.style.objectFit = 'contain';
     
     elements.optionsContainer.innerHTML = '';
     
