@@ -47,7 +47,7 @@ def get_question():
         return jsonify({"error": "No data available. Please add images and ethnicities first."}), 404
 
     image = random.choice(data['images'])
-    correct_ethnicity = image['ethnicity']
+    correct_ethnicity = image['ethnicity'].replace("_", " ").title()
     correct_index = image['order']
 
     if correct_index < 0 or correct_index >= len(data['ethnicities']):
@@ -68,7 +68,7 @@ def get_question():
             offset = random.choice([-1, 1])
             neighbor_index = correct_index + offset
 
-        neighbor = data['ethnicities'][neighbor_index]
+        neighbor = data['ethnicities'][neighbor_index].replace("_", " ").title()
         options.append({
             "label": neighbor,
             "is_correct": False
